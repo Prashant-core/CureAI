@@ -2,7 +2,6 @@ import axios from 'axios'
 
 const api = axios.create({ baseURL: '/api' })
 
-// Attach token on every request
 api.interceptors.request.use(config => {
   try {
     const u = JSON.parse(localStorage.getItem('cureai_user') || '{}')
@@ -11,7 +10,6 @@ api.interceptors.request.use(config => {
   return config
 })
 
-// BUG 10 FIX: global 401 → redirect to login
 api.interceptors.response.use(
   res => res,
   err => {
